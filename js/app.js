@@ -51,10 +51,11 @@ async function cargarRecetas(texto) {
 async function buscarRecetas() {
   const texto = buscador.value.trim();
 
+  // Si el usuario no escribe nada,
+  // volvemos a mostrar las recetas destacadas
+  // en lugar de dejar la página vacía.
   if (texto === "") {
-    galeria.innerHTML = `
-      <p>Ingrese una receta para buscar.</p>
-    `;
+    cargarRecetas("a");
     return;
   }
 
