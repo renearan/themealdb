@@ -19,6 +19,7 @@ Proyecto desarrollado para la asignatura Front-End.
 - Mostrar categoría
 - Mostrar origen
 - Diseño responsivo
+- Portada con ejemplos
 
 ## Autor
 
