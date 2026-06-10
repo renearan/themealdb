@@ -21,23 +21,23 @@ async function cargarRecetas(texto) {
 
     datos.meals.forEach((receta) => {
       galeria.innerHTML += `
-        <div class="card">
-          <h2>${receta.strMeal}</h2>
+      <div class="card">
+        <h2>${receta.strMeal}</h2>
 
-          <div class="detalle-receta">
-            <img
-              src="${receta.strMealThumb}"
-              alt="${receta.strMeal}"
-            />
+        <div class="detalle-receta">
+          <img
+            src="${receta.strMealThumb}"
+            alt="${receta.strMeal}"
+          />
 
-            <p>
-              <strong>Categoría:</strong> ${receta.strCategory}<br><br>
+          <p>
+            <strong>Category:</strong> ${receta.strCategory}<br><br>
 
-              <strong>Origen:</strong> ${receta.strArea}
-            </p>
-          </div>
+            <strong>Origin:</strong> ${receta.strArea}
+          </p>
         </div>
-      `;
+      </div>
+    `;
     });
   } catch (error) {
     console.error(error);
