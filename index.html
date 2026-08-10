@@ -3,40 +3,99 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Catálogo de Recetas</title>
+    <title>Catálogo de Recetas | Explora Sabores del Mundo</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="image/chef.png" />
 
+    <!-- Google Fonts (Poppins & Playfair Display) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome para Iconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS Personalizado -->
     <link rel="stylesheet" href="css/estilos.css" />
   </head>
 
   <body>
-    <header>
-      <h1>Catálogo de Recetas</h1>
+    <!-- Barra de Navegación Superior -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <img src="image/chef.png" alt="Logo Chef" class="logo-img" />
+          <span>SaborGlobal</span>
+        </a>
 
-      <p id="descrip_h1">Explora recetas gastronómicas dentro del sitio.</p>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Inicio</a></li>
+          <li><a href="#catalogo">Recetas</a></li>
+          <li><a href="#nosotros">Acerca de</a></li>
+        </ul>
+      </div>
+    </nav>
 
-      <div class="boton_busqueda">
-        <label for="buscar">Buscar</label>
+    <!-- Portada / Hero Section -->
+    <header class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-subtitle">Descubre & Cocina</span>
+        <h1>Catálogo de Recetas</h1>
+        <p id="descrip_h1">
+          Explora recetas gastronómicas de todo el mundo y encuentra tu próximo
+          platillo favorito.
+        </p>
 
-        <input id="buscar" type="text" placeholder="Buscar receta" />
-
-        <button id="cargar">Cargar Recetas</button>
+        <!-- Buscador estilizado (Mantiene los IDs para JS) -->
+        <div class="search-box">
+          <div class="input-wrapper">
+            <i class="fa-solid fa-utensils search-icon"></i>
+            <input
+              id="buscar"
+              type="text"
+              placeholder="¿Qué se te antoja cocinar hoy?"
+            />
+          </div>
+          <button id="cargar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span>Buscar Receta</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <main>
-      <section id="galeria">
+    <!-- Contenido Principal -->
+    <main class="main-container" id="catalogo">
+      <section class="section-title">
+        <h2>Nuestra Selección</h2>
+        <p>Explora platillos por categoría y país de origen</p>
+      </section>
+
+      <!-- Galería donde JS renderiza las tarjetas -->
+      <section id="galeria" class="grid-galeria">
         <!-- Las recetas se cargarán dinámicamente desde JavaScript -->
       </section>
     </main>
 
-    <footer>
-      <p>Página creada por René Arancibia | Estudiante Analista Programador</p>
+    <!-- Footer -->
+    <footer id="nosotros">
+      <div class="footer-content">
+        <p>
+          Página creada por <strong>René Arancibia</strong> | Estudiante
+          Analista Programador
+        </p>
+      </div>
     </footer>
 
+    <!-- JS de la aplicación -->
     <script src="js/app.js"></script>
   </body>
 </html>

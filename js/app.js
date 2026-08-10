@@ -14,36 +14,47 @@ async function cargarRecetas(texto) {
 
     if (!datos.meals) {
       galeria.innerHTML = `
-        <p>No se encontraron recetas para "${texto}".</p>
+        <div class="mensaje">
+          <p>🍳 No se encontraron recetas para <strong>"${texto}"</strong>.</p>
+        </div>
       `;
       return;
     }
 
     datos.meals.forEach((receta) => {
+      // Validamos que no vengan datos nulos de la API
+      const categoria = receta.strCategory || "General";
+      const origen =
+        receta.strArea && receta.strArea !== "Unknown"
+          ? receta.strArea
+          : "Internacional";
+
       galeria.innerHTML += `
-      <div class="card">
-        <h2>${receta.strMeal}</h2>
+        <article class="card">
+          <h2>${receta.strMeal}</h2>
 
-        <div class="detalle-receta">
-          <img
-            src="${receta.strMealThumb}"
-            alt="${receta.strMeal}"
-          />
+          <div class="detalle-receta">
+            <img
+              src="${receta.strMealThumb}"
+              alt="${receta.strMeal}"
+              loading="lazy"
+            />
 
-          <p>
-            <strong>Category:</strong> ${receta.strCategory}<br><br>
-
-            <strong>Origin:</strong> ${receta.strArea}
-          </p>
-        </div>
-      </div>
-    `;
+            <div class="card-info">
+              <p><strong>Categoría:</strong> ${categoria}</p>
+              <p><strong>Origen:</strong> ${origen}</p>
+            </div>
+          </div>
+        </article>
+      `;
     });
   } catch (error) {
-    console.error(error);
+    console.error("Error al obtener las recetas:", error);
 
     galeria.innerHTML = `
-      <p>Error al conectar con la API.</p>
+      <div class="mensaje">
+        <p>⚠️ Hubo un problema al conectar con el servidor. Inténtalo más tarde.</p>
+      </div>
     `;
   }
 }
@@ -51,9 +62,7 @@ async function cargarRecetas(texto) {
 async function buscarRecetas() {
   const texto = buscador.value.trim();
 
-  // Si el usuario no escribe nada,
-  // volvemos a mostrar las recetas destacadas
-  // en lugar de dejar la página vacía.
+  // Si el usuario borra la búsqueda, cargamos recetas por defecto
   if (texto === "") {
     cargarRecetas("a");
     return;
@@ -62,6 +71,7 @@ async function buscarRecetas() {
   cargarRecetas(texto);
 }
 
+// Event Listeners
 boton.addEventListener("click", buscarRecetas);
 
 buscador.addEventListener("keypress", function (event) {
@@ -70,5 +80,5 @@ buscador.addEventListener("keypress", function (event) {
   }
 });
 
-// Recetas de portada al abrir la página
+// Carga inicial al abrir la página
 cargarRecetas("a");

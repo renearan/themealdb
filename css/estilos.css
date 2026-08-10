@@ -1,129 +1,394 @@
-header {
-  margin-bottom: 20px;
+/* ==========================================================================
+   1. RESET Y CONFIGURACIÓN GENERAL
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #e65100; /* Naranja cálido gastronómico */
+  --primary-hover: #bf360c; /* Naranja oscuro para hover */
+  --bg-color: #faf8f5; /* Fondo crema elegante */
+  --card-bg: #ffffff; /* Fondo blanco para las tarjetas */
+  --text-primary: #2c221e; /* Texto oscuro legible */
+  --text-muted: #756a63; /* Texto secundario / etiquetas */
+  --accent-badge: #fff3e0; /* Fondo suave para badges */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 body {
-  padding: 10px;
-  margin-left: 20px;
-  background-color: #fff7ed;
-  color: #3b2416;
-  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: "Poppins", sans-serif;
+  line-height: 1.6;
 }
 
-h1 {
-  font-size: 60px;
-  text-align: center;
-  margin-bottom: 10px;
+/* Accesibilidad y Enfoque */
+button:focus,
+input:focus,
+a:focus {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 2px;
 }
 
-#descrip_h1 {
-  font-size: 21px;
-  text-align: center;
-  margin-top: 0;
+/* ==========================================================================
+   2. BARRA DE NAVEGACIÓN (NAVBAR)
+   ========================================================================== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 2rem;
 }
 
-.boton_busqueda {
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+  text-decoration: none;
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
+.logo-img {
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   3. SECCIÓN HERO / PORTADA
+   ========================================================================== */
+.hero {
+  position: relative;
+  background-image: url("https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=1600&auto=format&fit=crop");
+  background-size: cover;
+  background-position: center;
+  padding: 80px 20px 100px 20px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.65) 0%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.hero-subtitle {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffb74d;
+  margin-bottom: 8px;
+  display: inline-block;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+#descrip_h1 {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #e0e0e0;
+  margin-bottom: 30px;
+}
+
+/* Buscador Integrado */
+.search-box {
+  display: flex;
+  background-color: #ffffff;
+  padding: 6px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-lg);
+  max-width: 600px;
+  margin: 0 auto;
+  gap: 8px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding-left: 18px;
+}
+
+.search-icon {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-right: 10px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.search-box button {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 40px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.search-box button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   4. CATÁLOGO / CONTENIDO PRINCIPAL
+   ========================================================================== */
+.main-container {
+  max-width: 1200px;
+  margin: 40px auto 60px auto;
+  position: relative;
+  z-index: 3;
+  padding: 0 20px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-title h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.2rem;
+  color: var(--text-primary);
+}
+
+.section-title p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Rejilla de Recetas */
 #galeria {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
 }
 
-/* Tarjetas */
-
+/* ==========================================================================
+   5. TARJETAS DE RECETAS (.card)
+   ========================================================================== */
 .card {
-  background-color: #d2b48c;
-  border: 1px solid #8b6b43;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-
-  transition: transform 0.3s ease;
+  background-color: var(--card-bg);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
 }
 
 .card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
 }
 
 .card h2 {
-  font-size: 28px;
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-
-.card img {
-  width: 250px;
-  height: auto;
-  border-radius: 8px;
-}
-
-.card p {
-  font-size: 20px;
-  line-height: 1.5;
-  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
 }
 
 .detalle-receta {
   display: flex;
-  align-items: center;
-  gap: 25px;
+  align-items: flex-start;
+  gap: 20px;
 }
 
-/* Accesibilidad */
-
-button:focus,
-input:focus {
-  outline: 3px solid #2563eb;
+.card img {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
 }
 
-/* Footer */
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.card p strong {
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   6. MENSAJES Y FOOTER
+   ========================================================================== */
+.mensaje {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  background-color: var(--card-bg);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
 
 footer {
-  margin-top: 30px;
+  background-color: #1e1715;
+  color: #a0958e;
+  padding: 30px 20px;
   text-align: center;
+  font-size: 0.9rem;
 }
 
-/* Responsive */
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
 
-@media (max-width: 768px) {
+.footer-content strong {
+  color: #ffffff;
+}
+
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-links a {
+  color: #a0958e;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   7. RESPONSIVE DESIGN (MÓVILES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 900px) {
   #galeria {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .search-box {
+    flex-direction: column;
+    background: transparent;
+    box-shadow: none;
+    gap: 10px;
+  }
+
+  .input-wrapper {
+    background-color: #ffffff;
+    border-radius: 30px;
+    padding: 12px 18px;
+  }
+
+  .search-box button {
+    justify-content: center;
+    border-radius: 30px;
   }
 
   .detalle-receta {
     flex-direction: column;
+    align-items: center;
     text-align: center;
   }
 
   .card img {
     width: 100%;
-    max-width: 300px;
+    max-width: 250px;
+    height: 200px;
   }
-}
 
-.card {
-  transition: transform 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-}
-
-button:focus,
-input:focus {
-  outline: 3px solid #2563eb;
-}
-
-.mensaje {
-  text-align: center;
-  font-size: 24px;
-  font-weight: bold;
-  padding: 30px;
+  .nav-links {
+    display: none; /* Simplificado para móviles */
+  }
 }
